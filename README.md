@@ -1,6 +1,22 @@
 # Minimal fully symmetric degree-five cubature on the square pyramid
 
-**Mike Cannon** · 28 November 2026 · [Paper (PDF)](pyramid-minimum.pdf) · [LaTeX source](pyramid-minimum.tex) · [Version DOI](https://doi.org/10.5281/zenodo.24633293)
+Mike Cannon · Version 1.0.0 · 28 November 2026
+
+[Paper PDF](pyramid-minimum.pdf) · [LaTeX source](pyramid-minimum.tex) · Reserved preprint DOI [10.5281/zenodo.24633293](https://doi.org/10.5281/zenodo.24633293)
+
+## Result
+
+Fifteen evaluations suffice to integrate every polynomial of degree at most five exactly on a square pyramid with full square symmetry. Earlier authors constructed rules with 15 nodes. This paper proves that every such rule needs at least 15, even when weights can be negative and nodes can lie outside the pyramid. It also describes every positive, strictly interior rule attaining that minimum.
+
+| Question | Result |
+| --- | --- |
+| How few nodes can a fully symmetric rule use? | Exactly 15. With 14 or fewer nodes, neither possible arrangement satisfies the moment equations. |
+| Which positive interior rules attain 15? | Two one-parameter families. One has two horizontal axis orbits and one diagonal orbit. The other has two diagonal orbits and one axis orbit. |
+| What fixes a rule within either family? | The lower height of the repeated orbit type determines all nodes and weights. In the two-axis family, four nodes must lie below 0.87% of the pyramid height. |
+
+## Contents
+
+[Full paper](#abstract) · [Earlier work](#1-the-minimum-and-its-scope) · [Files](#files) · [How the rules were found](#how-the-rules-were-found) · [Verify the proofs](#verify-the-proofs) · [Licensing](#licensing)
 
 ## Abstract
 
@@ -365,11 +381,20 @@ arXiv:2601.14488 (2026). <https://arxiv.org/abs/2601.14488>.
 
 
 
-## Construction and verification files
+## Files
+
+| File | What it contains |
+| --- | --- |
+| [Manuscript](pyramid-minimum.pdf) and [editable source](pyramid-minimum.tex) | Full argument, two exact rules, parameter intervals and arithmetic appendices. |
+| [Lean development](Pyramid/) and [theorem checks](Verify.lean) | Proofs of the lower bound, attainment and classification, and the commands that report their axiom dependencies. |
+| [Example check](check_second_arrangement.py) and [recorded output](verification/second-example.txt) | Exact arithmetic for the two-axis example. |
+| [Interval check](classify_positive_parameters.py) and [recorded output](verification/intervals.txt) | Independent symbolic checks for the two parameter families. |
+
+## How the rules were found
 
 The proof starts with the 14 moments fixed by square symmetry. Removing the three off-centre orbits leaves a height measure with at most two atoms in any putative smaller rule. Its two Hankel determinants give the [exclusion identities](Pyramid/Eliminate.lean) and the [lower bound](Pyramid/Exclusion.lean).
 
-Fixing a rational orbit height gives the two [first](Pyramid/Witness.lean) and [second](Pyramid/SecondWitness.lean) example certificates. Run the [two-axis reconstruction](check_second_arrangement.py) with SymPy to check its horizontal moments, wall inequalities and positive definite matrices. Varying this height gives the two families. The [symbolic interval calculation](classify_positive_parameters.py) and its [output](verification/intervals.txt) identify their endpoints. The [Lean classification](Pyramid/Classification.lean) proves existence and uniqueness for each allowed parameter.
+Fixing a rational orbit height gives the [first](Pyramid/Witness.lean) and [second](Pyramid/SecondWitness.lean) example certificates. Run the [two-axis reconstruction](check_second_arrangement.py) with SymPy to check its horizontal moments, wall inequalities and positive definite matrices. Varying this height gives the two families. The [symbolic interval calculation](classify_positive_parameters.py) and its [output](verification/intervals.txt) identify their endpoints. The [Lean classification](Pyramid/Classification.lean) proves existence and uniqueness for each allowed parameter.
 
 ## Verify the proofs
 
@@ -397,5 +422,7 @@ python classify_positive_parameters.py
 
 Compare the two branches and their Sturm variation counts with the paper's arithmetic appendix. Python is optional for the Lean verification.
 
+
+## Licensing
 
 Original code is distributed under the [MIT license](LICENSE-CODE). The manuscript, including its reproduction above, is distributed under [CC BY 4.0](LICENSE-MANUSCRIPT).
