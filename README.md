@@ -93,48 +93,42 @@ Write $`c_k=H_k-mp^k-nq^k-o\,\mathbf1_{k=0}`$ for the shifted moments left to th
 
 An atom at $`t`$ with mass $`w`$ contributes $`wt^j(1,t,t^2)^{\mathsf T}(1,t,t^2)`$ to this matrix. With at most two atoms, both determinants vanish, even when a shifted height is negative or zero.
 
-Here is an explicit elimination of the orbit masses. Define
-
-```math
-\begin{aligned}
-M_0&=d^2-28^2v,& M_1&=v(28d-28\cdot116),\\
- M_{k+2}&=sM_{k+1}-vM_k,&
- C_k&=v^2BLH_k-LM_k-\mathbf1_{k=0} B(84v-d)^2 .
-\end{aligned}
-```
-
-For $`0\le k\le5`$ these quantities satisfy $`M_k=v^2B(mp^k+nq^k)`$ and $`C_k=v^2BLc_k`$. To see the first identity, use the angular equation to write $`vB=\alpha p(q-p)=\gamma q(p-q)`$. The radial equations similarly give $`d-28p=ap(q-p)`$ and $`d-28q=bq(p-q)`$. Multiplying by the corresponding masses yields $`vBm=(d-28p)a`$ and $`vBn=(d-28q)b`$. Adding these, first without and then with factors $`p,q`$, gives $`M_0,M_1`$ after multiplication by $`v`$. The recurrence proves the identity in every degree used. The singleton term follows from $`Lo=\ell^2`$ and (4).
-
 ### The two contradictions
 
-The same small matrix calculation handles both choices of $`B,L`$. For $`1\le k\le5`$, put $`\lambda_k=M_k/(16v)`$. Substituting $`7v=29s-63`$ in the recurrence gives five linear expressions:
+Eliminate $`q`$ using $`(7p-29)q=29p-63`$ from (4). At $`p=29/7`$ the right side is nonzero, so $`q=(29p-63)/(7p-29)`$. The values $`p=0,63/29`$ would give $`pq=0`$. At $`p=7,9/7`$ we would have $`q=p`$, which by $`\alpha p+\gamma q=0`$ would force $`Bp=0`$. Thus all denominators below are nonzero.
+
+Solving $`ap+bq=28`$ and $`ap^2+bq^2=116`$, then setting $`\ell=84-a-b`$, gives
 
 ```math
 \begin{aligned}
-(\lambda_1,\lambda_2,\lambda_3)&=(49s-406,\ 203s-1282,\ 841s-3654),\\
- (\lambda_4,\lambda_5)&=(24389s/7-11538,\ 11169s-32886).
+a&=\frac{-1600}{p(p-7)(7p-9)}, &
+ b&=\frac{4(7p-29)^3}{(p-7)(7p-9)(29p-63)},\\
+ \ell&=\frac{320(7p^2-14p-5)}{p(29p-63)}.
 \end{aligned}
 ```
 
-Write $`T=(H_{i+j+1})`$ and $`V=(\lambda_{i+j+1})`$ with $`0\le i,j\le2`$. The matrix for $`\Delta_1(C)`$ is $`Lv(XT-16V)`$ at $`X=vB`$. The recurrence gives $`\det V=0`$ since its last column is a combination of the first two. Expanding in $`X`$ now requires only three coefficients. Using $`\operatorname{adj}`$ for the adjugate, direct $`2\times2`$ minors give
+The angular equations give $`\alpha=Bq/(q-p)`$ and $`\gamma=-Bp/(q-p)`$. Substitute $`m=a^2/\alpha`$, $`n=b^2/\gamma`$ and $`o=\ell^2/L`$ into the residual moments $`c_k`$ above.
+
+For repeated axes, $`(B,L)=(8,20)`$. Expanding the shifted determinant and factoring gives
 
 ```math
-\begin{aligned}
-\det T&=-4756340736,\\
- \operatorname{tr}((\operatorname{adj}T)V)&=-707788800(s-14),\\
- \operatorname{tr}(T\operatorname{adj}V)&=-184320000(s-14)^2/7 .
-\end{aligned}
+\Delta_1(c)=-\frac{8257536(671p^2-1162p-1225)^2}{p^2(29p-63)^2}.
 ```
 
-Multiplying these expressions by $`X^3,-16X^2,256X`$, respectively, and adding gives
+Its vanishing forces $`671p^2=1162p+1225`$. Reducing the numerator and denominator of $`\Delta_0(c)`$ by this quadratic relation gives, at either root,
 
 ```math
-\det(XT-16V)=-\frac{75497472}{7}X\,[21X-25(s-14)]^2 .
+\Delta_0(c)=-\frac{249945762299904}{14706125}\ne0.
 ```
 
-Here $`Lv`$ and $`X=vB`$ are nonzero. Thus the shifted determinant forces $`3B(29s-63)=25(s-14)`$.
+For repeated diagonals, $`(B,L)=(20,8)`$. The same substitution gives
 
-For repeated axes ($`B=8`$), this linear equation gives $`s=1162/671`$. At this value $`C_0,\ldots,C_4`$ reduce modulo 101 to $`97,70,37,17,41`$. All denominators are invertible modulo 101. Their determinant is $`63\bmod 101`$, contradicting $`\Delta_0(C)=0`$. For repeated diagonals ($`B=20`$), the equation gives $`s=2`$, hence $`v=-5/7`$ and $`84v=d=-60`$, contradicting $`v\ell\ne0`$. Lemma 2 exhausts the node budget, proving the lower bound.
+```math
+\Delta_1(c)=-\frac{79305375744(7p^2-14p-5)^2}{p^2(29p-63)^2}
+            =-\frac{19361664}{25}\ell^2.
+```
+
+Its vanishing forces $`\ell=0`$, contradicting the nonzero radial mass of the singleton orbit. Lemma 2 exhausts the node budget, proving the lower bound.
 
 ## 4. Two exact rules attaining the bound
 
@@ -274,7 +268,7 @@ For sufficiency, on $`[-1,-930/1000]`$ for axes and $`[-512/1000,-444/1000]`$ fo
 
 ## 6. Formal verification and scope
 
-The accompanying Lean 4 project uses `MvPolynomial (Fin 3)` over the reals and defines integration by the iterated interval integral on the square cross-sections of $`P`$. Fubini's theorem identifies this integral with volume integration for the polynomials considered here. In the positive interior specialization `PointRule true`, the support is a finite set of real triples. Its fields require $`w_u>0`$, $`0<z`$ and $`\max(|x|,|y|)<1-z`$ on the support, and membership with equal weight for all eight horizontal signed permutations. The lower bound also accepts arbitrary finite real triples and real weights: its only hypotheses are invariance of the weighted set and polynomial exactness. Zero-weight entries are discarded inside the theorem. The formal correspondence with disjoint canonical orbits preserves both cardinality and the weighted sum of every integrand. Expansion into monomials identifies the 14 moment equations with exactness for every polynomial of total degree at most five.
+The accompanying Lean 4 project uses `MvPolynomial (Fin 3)` over the reals and defines integration by the iterated interval integral on the square cross-sections of $`P`$. The Lean theorems use this iterated integral. To identify it with the volume integral over $`P`$, observe that a polynomial is bounded on the compact pyramid and hence integrable there. Fubini's theorem then gives the stated horizontal slices. This identification is a separate step in the mathematical argument outside Lean. In the positive interior specialization `PointRule true`, the support is a finite set of real triples. Its fields require $`w_u>0`$, $`0<z`$ and $`\max(|x|,|y|)<1-z`$ on the support, and membership with equal weight for all eight horizontal signed permutations. The lower bound also accepts arbitrary finite real triples and real weights: its only hypotheses are invariance of the weighted set and polynomial exactness. Zero-weight entries are discarded inside the theorem. The formal correspondence with disjoint canonical orbits preserves both cardinality and the weighted sum of every integrand. Expansion into monomials identifies the 14 moment equations with exactness for every polynomial of total degree at most five.
 
 With Lean 4.33.1 and the supplied Lake manifest, `lake build` builds the development. After `import Pyramid`, the declarations
 
@@ -381,13 +375,14 @@ Fixing a rational orbit height gives the two [first](Pyramid/Witness.lean) and [
 
 Install Git and [elan, the Lean toolchain manager](https://github.com/leanprover/elan). Clone or download this repository and open a terminal in the directory containing `lean-toolchain`. The first run needs internet access to obtain Lean 4.33.1 and the dependencies pinned by [the Lake manifest](lake-manifest.json).
 
+To speed up the build, optionally run `lake exe cache get` first. If the cache download or decompression fails, continue with the commands below. Lake builds any missing dependencies from source.
+
 ```sh
-lake exe cache get
 lake build
 lake env lean Verify.lean
 ```
 
-The first command fetches precompiled mathlib dependencies. The second compiles the project's proof modules. The third imports the built library, prints the types of the three theorems, and lists their axiom dependencies. Look for a successful build and three axiom reports listing only `propext`, `Classical.choice`, and `Quot.sound`. An unfinished proof using `sorry` would introduce `sorryAx` into its axiom report.
+The build compiles the project's proof modules. The verification command imports the built library, prints the types of the three theorems, and lists their axiom dependencies. Look for a successful build and three axiom reports listing only `propext`, `Classical.choice`, and `Quot.sound`. An unfinished proof using `sorry` would introduce `sorryAx` into its axiom report.
 
 To read the statements alongside the paper, start with [polynomial exactness and the point-set minimum](Pyramid/Polynomial.lean) and [the classification](Pyramid/Classification.lean). The [centreline proof](Pyramid/Centreline.lean) determines when the remaining moments give three positive nodes, and the [parameter intervals](Pyramid/ParameterIntervals.lean) give the exact admissible height ranges.
 
