@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint."
+title: "Minimal fully symmetric degree-five cubature on the square pyramid"
+authors:
+  - family-names: Cannon
+    given-names: Mike
+version: "1.0.0"
+repository-code: "https://github.com/Mike-Cannon/square-pyramid-cubature"
+preferred-citation:
+  type: unpublished
+  title: "Minimal fully symmetric degree-five cubature on the square pyramid"
+  authors:
+    - family-names: Cannon
+      given-names: Mike
+  year: 2026
+  doi: "10.5281/zenodo.24633293"
+  url: "https://doi.org/10.5281/zenodo.24633293"

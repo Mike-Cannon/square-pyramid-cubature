@@ -1,0 +1,1 @@
+Verified off-centre moments, strict interiority, and both positive definite matrices.
